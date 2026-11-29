@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -11,14 +12,14 @@
       <div class="brand"><span class="brand-crewmate">●</span> AMONG <b>LAN</b></div>
       <div id="statusPill" class="status-pill online"><i></i> Modo solo</div>
     </header>
-
     <section id="lobby" class="screen lobby-screen active">
       <div class="lobby-card">
         <div class="eyebrow">PARTIDA SOLO</div>
         <h1>Entre na nave</h1>
         <p class="subtitle">Jogue contra bots controlados pelo navegador.</p>
-        <label>Seu nome</label>
-        <input id="playerName" maxlength="16" placeholder="Astronauta">
+        <label>Seu nome
+          <input id="playerName" maxlength="16" placeholder="Astronauta">
+        </label>
         <div class="setup-grid">
           <label>Jogadores totais
             <select id="botCount">
@@ -44,47 +45,19 @@
         <div class="hero-crewmate"><div class="visor"></div><div class="backpack"></div><div class="leg left"></div><div class="leg right"></div></div>
       </div>
     </section>
-
     <section id="room" class="screen room-screen">
       <aside class="room-sidebar">
         <div><span class="eyebrow">PARTIDA</span><div class="room-code"><span>SOLO</span></div></div>
         <div class="players-block"><span class="small-label">TRIPULAÇÃO</span><div id="playerList" class="player-list"></div></div>
         <button id="leaveRoom" class="btn ghost">Sair da partida</button>
       </aside>
-
       <div class="game-area">
-        <div class="game-toolbar">
-          <div><span class="small-label">MAPA</span><strong>THE SKELD</strong></div>
-          <div id="gameTimer" class="timer">00:00</div>
-        </div>
+        <div class="game-toolbar"><div><span class="small-label">MAPA</span><strong>THE SKELD</strong></div><div id="gameTimer" class="timer">00:00</div></div>
         <canvas id="gameCanvas" width="960" height="540"></canvas>
-
-        <div id="taskPanel" class="task-panel">
-          <button id="closeTask" class="close">×</button>
-          <span class="eyebrow">TAREFA</span>
-          <h2 id="taskTitle">Ativar painel</h2>
-          <p id="taskDescription">Pressione os quatro botões.</p>
-          <div id="taskContent"></div>
-        </div>
-
-        <div id="meetingPanel" class="meeting-panel">
-          <h2 id="meetingTitle">Reunião de emergência</h2>
-          <p id="meetingText">Vote em quem você acha que é o impostor.</p>
-          <div id="voteList" class="vote-list"></div>
-        </div>
-
-        <div id="resultPanel" class="meeting-panel">
-          <h2 id="resultTitle">Fim da partida</h2>
-          <p id="resultText"></p>
-          <button id="playAgain" class="btn primary">Jogar novamente</button>
-        </div>
-
-        <div class="game-bottom">
-          <div id="taskProgress" class="task-progress"><span>Tarefas</span><div><i></i></div><b>0%</b></div>
-          <button id="useButton" class="round-action">USAR</button>
-          <button id="reportButton" class="round-action report">REPORTAR</button>
-          <button id="killButton" class="round-action kill" hidden>ELIMINAR</button>
-        </div>
+        <div id="taskPanel" class="task-panel"><button id="closeTask" class="close">×</button><span class="eyebrow">TAREFA</span><h2 id="taskTitle">Ativar painel</h2><p id="taskDescription">Pressione os quatro botões.</p><div id="taskContent"></div></div>
+        <div id="meetingPanel" class="meeting-panel"><h2 id="meetingTitle">Reunião de emergência</h2><p id="meetingText">Vote em quem você acha que é o impostor.</p><div id="voteList" class="vote-list"></div></div>
+        <div id="resultPanel" class="meeting-panel"><h2 id="resultTitle">Fim da partida</h2><p id="resultText"></p><button id="playAgain" class="btn primary">Jogar novamente</button></div>
+        <div class="game-bottom"><div id="taskProgress" class="task-progress"><span>Tarefas</span><div><i></i></div><b>0%</b></div><button id="useButton" class="round-action">USAR</button><button id="reportButton" class="round-action report">REPORTAR</button><button id="killButton" class="round-action kill" hidden>ELIMINAR</button></div>
       </div>
     </section>
     <div id="toast" class="toast"></div>
