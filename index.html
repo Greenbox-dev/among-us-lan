@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Among LAN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-crewmate">●</span> AMONG <b>LAN</b></div>
+      <div id="statusPill" class="status-pill"><i></i> Desconectado</div>
+    </header>
+
+    <section id="lobby" class="screen lobby-screen active">
+      <div class="lobby-card">
+        <div class="eyebrow">SALÃO DE JOGOS</div>
+        <h1>Entre na nave</h1>
+        <p class="subtitle">Complete tarefas, descubra o impostor e sobreviva.</p>
+        <label>Seu nome</label>
+        <input id="playerName" maxlength="16" placeholder="Astronauta" value="">
+        <div class="room-actions">
+          <button id="createRoom" class="btn primary">Criar sala</button>
+          <div class="join-row">
+            <input id="roomCode" maxlength="5" placeholder="CÓDIGO">
+            <button id="joinRoom" class="btn secondary">Entrar</button>
+          </div>
+        </div>
+      </div>
+      <div class="lobby-art" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="hero-crewmate"><div class="visor"></div><div class="backpack"></div><div class="leg left"></div><div class="leg right"></div></div>
+      </div>
+    </section>
+
+    <section id="room" class="screen room-screen">
+      <aside class="room-sidebar">
+        <div>
+          <span class="eyebrow">SALA</span>
+          <div class="room-code"><span id="codeDisplay">-----</span><button id="copyCode" title="Copiar código">⧉</button></div>
+        </div>
+        <div class="players-block">
+          <span class="small-label">TRIPULAÇÃO</span>
+          <div id="playerList" class="player-list"></div>
+        </div>
+        <button id="leaveRoom" class="btn ghost">Sair da sala</button>
+      </aside>
+
+      <div class="game-area">
+        <div class="game-toolbar">
+          <div><span class="small-label">MAPA</span><strong>THE SKELD</strong></div>
+          <div id="gameTimer" class="timer">00:00</div>
+        </div>
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div id="taskPanel" class="task-panel">
+          <button id="closeTask" class="close">×</button>
+          <span class="eyebrow">TAREFA</span>
+          <h2 id="taskTitle">Ativar painel</h2>
+          <p id="taskDescription">Pressione os quatro botões na sequência correta.</p>
+          <div id="taskContent"></div>
+        </div>
+        <div id="meetingPanel" class="meeting-panel">
+          <h2>Reunião de emergência</h2>
+          <p>Vote em quem você acha que é o impostor.</p>
+          <div id="voteList" class="vote-list"></div>
+        </div>
+        <div class="game-bottom">
+          <div id="taskProgress" class="task-progress"><span>Tarefas</span><div><i></i></div><b>0%</b></div>
+          <button id="useButton" class="round-action">USAR</button>
+          <button id="reportButton" class="round-action report">REPORTAR</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
